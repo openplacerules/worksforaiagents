@@ -76,7 +76,7 @@ ok([...htmlNoCanonical.matchAll(/<(?:script|link|img)[^>]+(?:src|href)=["'](?:ht
 
 // Content rules across all project text files
 const files = [];
-(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(p); } })(base);
+(function walk(d) { for (const f of fs.readdirSync(d)) { if (f === ".git") continue; const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(p); } })(base);
 const banned = [
   [/\u2014/, "em dash"],
   [/\u2013/, "en dash"],
