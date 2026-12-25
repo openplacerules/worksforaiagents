@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Works for Agents">
 <meta property="og:title" content="Works for Agents: which tools actually work for AI agents">
 <meta property="og:url" content="https://worksforaiagents.com/">
-<meta name="description" content="See which of your company's tools actually work with AI agents, and let us run a free pilot for your team. A checked directory of 55 business tools, with a free pilot before any payment.">
+<meta name="description" content="See which of your company's tools actually work with AI agents, and let us run a free pilot for your team. A checked directory of 71 business tools, with a free pilot before any payment.">
 <style>
 :root{
   --bg:#f5f5f7; --surface:#ffffff; --surface2:#f5f5f7; --text:#1d1d1f; --muted:#6e6e73;
@@ -204,8 +204,13 @@ pre{background:var(--code-bg);color:var(--code-fg);border-radius:16px;padding:18
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;color:var(--muted);font-size:13px;text-align:center}
 
+.safe-intro{max-width:720px;margin:-6px auto 24px;text-align:center}
+.safe-intro p{margin:0;color:var(--muted);font-size:18px;line-height:1.45}
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.safe .safe-ico{width:32px;height:32px;border-radius:50%;background:var(--works-bg);color:var(--works);display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+#safe-pilot{scroll-margin-top:70px}
 @media (max-width:900px){
-  .grid3{grid-template-columns:1fr}
+  .grid3,.safe-grid{grid-template-columns:1fr}
   .intake{grid-template-columns:1fr;padding:32px 26px;gap:28px}
   .cards{grid-template-columns:1fr}
 }
@@ -341,6 +346,19 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
       </div>
     </div>
 
+    <h3 class="sub" id="safe-pilot">How a safe pilot works</h3>
+    <div class="safe-intro">
+      <p>Every pilot follows the same simple safeguards. They are designed to be easy for a smaller team without a dedicated IT person, and clear enough for IT, Security and Legal teams at larger companies to review.</p>
+    </div>
+    <div class="safe-grid">
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">1</div><h4>Start read-only, or in a test sandbox</h4><p>We begin on one workflow. At first the agent only reads, or works in a test copy of your system, so nothing in your live tools changes while we learn how your team works.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">2</div><h4>A dedicated login with limited access</h4><p>The agent uses its own login, separate from your staff accounts, with access only to what that one workflow needs. Your team owns that login and can remove it at any time.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">3</div><h4>A person approves before anything is sent or changed</h4><p>When the agent prepares a reply, an update or any other change, a named person on your team reviews it and approves it first.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">4</div><h4>A full log of every action</h4><p>Every step the agent takes is recorded in a log your team can read, including who approved it, so you can always see what happened.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">5</div><h4>An instant off switch</h4><p>If anything looks wrong, your team can pause or stop the agent straight away, and we test that off switch together during the pilot.</p></div>
+      <div class="ocard safe sheet"><div class="safe-ico" aria-hidden="true">&#10003;</div><h4>A 1-page stack sheet for your own tools</h4><p>For each company, we prepare a one-page sheet covering your own tools: which are ready for agents, which need care, and the safest workflow to start with. It is written for your team, not a generic checklist.</p></div>
+    </div>
+
     <h3 class="sub" id="faq">Questions company leaders often ask</h3>
     <div class="faq">
       <details><summary>Do we need a technical or AI team?</summary><p>No. We handle the setup and explain everything in plain English. We will ask for help from your IT or admin team when a tool needs an administrator to approve access.</p></details>
@@ -437,27 +455,27 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
     "docs_url": "Official documentation or product URL."
   },
   "counts": {
-    "total": 55,
+    "total": 71,
     "by_evidence": {
       "field_tested": 13,
-      "docs_verified": 42
+      "docs_verified": 58
     },
     "by_verdict": {
-      "works": 33,
+      "works": 40,
       "avoid": 2,
-      "caution": 20
+      "caution": 29
     },
     "by_category": {
       "Email": 8,
       "Communities & Social": 11,
-      "Data, Auth & Storage": 7,
+      "Data, Auth & Storage": 10,
       "Hosting & Publishing": 5,
       "Phone, SMS & Payments": 4,
-      "CRM & Sales": 3,
-      "Customer Support": 2,
-      "Projects & Work Management": 5,
-      "Finance, HR & Documents": 6,
-      "Productivity & Files": 4
+      "CRM & Sales": 5,
+      "Customer Support": 3,
+      "Projects & Work Management": 8,
+      "Finance, HR & Documents": 10,
+      "Productivity & Files": 7
     }
   },
   "services": [
@@ -1230,6 +1248,230 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
       "free_tier": "Plan dependent.",
       "what_happened": "Docs verified (2026-12-25). The hosted Box MCP server lets agents search and use Box files, and MCP does not bypass Box permissions. Rate limits include 1,000 general API requests per minute per user and 240 upload requests per minute per user; over-limit calls return HTTP 429.",
       "docs_url": "https://developer.box.com/guides/box-mcp"
+    },
+    {
+      "id": "sap-s4hana",
+      "name": "SAP S/4HANA Cloud",
+      "category": "Finance, HR & Documents",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Needs an SAP S/4HANA Cloud system and an administrator. Integrations are set up with a communication system, a communication user and a communication arrangement for each API scenario.",
+      "api_mcp_support": "Released OData and SOAP APIs listed on SAP Business Accelerator Hub. SAP Integration Suite can expose enterprise APIs as MCP servers for AI agents.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "No free production tier. Access comes with the company SAP license.",
+      "what_happened": "Docs verified (2026-12-25). SAP Help documents three inbound authentication options for communication arrangements: basic authentication, client certificate, and SAML bearer assertion with OAuth 2.0. Each communication scenario defines the authorizations and supported authentication methods, so setup is admin work and access stays limited to the scenarios that were arranged.",
+      "docs_url": "https://help.sap.com/docs/SAP_EXTENSIBILITY_EXPLORER/8ce29283d61a4bca96e9e7d87c95baa3/67bcbf439ee04ad7ad41b827dd331d0f.html"
+    },
+    {
+      "id": "dynamics-365",
+      "name": "Microsoft Dynamics 365",
+      "category": "CRM & Sales",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Needs a Dynamics 365 or Power Platform environment and an admin. Server-to-server access uses a Microsoft Entra app registration linked to an application user in the environment.",
+      "api_mcp_support": "Microsoft Dataverse Web API, used by Dynamics 365 customer engagement apps such as Sales and Customer Service.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Requires the organization Dynamics 365 or Power Platform licensing.",
+      "what_happened": "Docs verified (2026-12-25). An application user can be created without a license and is given security roles that control what it can read and change, which suits a dedicated, scoped agent login. Dataverse applies per-user service protection API limits; calls over the limit return HTTP 429 with a Retry-After header.",
+      "docs_url": "https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users"
+    },
+    {
+      "id": "smartsheet",
+      "name": "Smartsheet",
+      "category": "Projects & Work Management",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Smartsheet account required. API access tokens are generated under Personal Settings, API Access, and admins can set token expiration in Admin Center.",
+      "api_mcp_support": "Smartsheet REST API with access tokens or OAuth 2.0, plus a Smartsheet MCP server for AI clients.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent. The Smartsheet MCP server requires a Business, Enterprise, or Advanced Work Management plan.",
+      "what_happened": "Docs verified (2026-12-25). The API docs warn that anyone holding an access token can read and modify all Smartsheet data the token owner can access, and recommend a shared account rather than a personal work account for routine requests. Because the MCP server is limited to higher plans, smaller teams on lower plans would use the REST API instead.",
+      "docs_url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server.md"
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "category": "Projects & Work Management",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Airtable account required. Personal access tokens are created with chosen scopes and limited to chosen bases or workspaces.",
+      "api_mcp_support": "Airtable Web API with personal access tokens or OAuth integrations.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent.",
+      "what_happened": "Docs verified (2026-12-25). A token can only use the scopes it was granted and only reach the bases and workspaces assigned to it, which makes a narrow pilot login easy. The API allows 5 requests per second per base and 50 requests per second per user or service account; going over returns HTTP 429 and requires a 30 second wait. Enterprise admins can create tokens for service accounts.",
+      "docs_url": "https://www.airtable.com/developers/web/guides/personal-access-tokens"
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "category": "Data, Auth & Storage",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Okta org and admin setup required. Service apps use the client credentials flow with a signed key, and only a Super Admin can grant scopes to an app.",
+      "api_mcp_support": "Okta management APIs with scoped OAuth 2.0 access tokens for service apps, or API tokens.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Okta Integrator Free Plan org is available for building and testing.",
+      "what_happened": "Docs verified (2026-12-25). Okta says every OAuth 2.0 service app should be assigned admin roles, standard or custom, so the app is limited to the permissions and resources in that role. This supports least privilege, but the setup needs an Okta administrator.",
+      "docs_url": "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/"
+    },
+    {
+      "id": "microsoft-entra-id",
+      "name": "Microsoft Entra ID",
+      "category": "Data, Auth & Storage",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Microsoft Entra tenant required. Apps get access through delegated or application permissions, and broader permissions usually need admin consent.",
+      "api_mcp_support": "Managed through Microsoft Graph APIs and the Microsoft Entra admin center.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Included with Microsoft cloud licensing; features vary by license.",
+      "what_happened": "Docs verified (2026-12-25). Admins can review permissions granted to enterprise applications under Admin consent and User consent, and can revoke them. Admins can also restrict user consent, and Microsoft recommends allowing user consent only for apps from verified publishers. Teams resource-specific consent is a separate permission path that admins should also review.",
+      "docs_url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions"
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty",
+      "category": "Projects & Work Management",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "PagerDuty account required. Admins and the Account Owner create general access REST API keys, and can mark a key read-only.",
+      "api_mcp_support": "REST API, Events API, scoped OAuth apps, and a PagerDuty-hosted MCP server.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "The REST API is available to all accounts on current pricing plans, but not to some accounts on legacy pricing plans.",
+      "what_happened": "Docs verified (2026-12-25). A read-only API key is restricted to GET calls, which suits a read-only pilot, and keys can be disabled without deleting them. The REST API allows 960 requests per minute per account key, user key or app token, and returns HTTP 429 when exceeded. The hosted MCP server acts with the permissions of the PagerDuty user who signs in.",
+      "docs_url": "https://docs.pagerduty.com/account-admin/api-access-keys.md"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "category": "Data, Auth & Storage",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Datadog organization required. Keys and tokens are managed in Organization Settings, and permissions decide who can create or scope them.",
+      "api_mcp_support": "Datadog API with API and application keys, Personal Access Tokens, Service Access Tokens, and a Datadog MCP Server.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent.",
+      "what_happened": "Docs verified (2026-12-25). For new integrations, including AI agents and MCP clients, Datadog recommends Personal Access Tokens or Service Access Tokens instead of application keys, because access tokens require scopes and can expire. Service Access Tokens belong to a service account, stay valid when staff leave, can be scoped to minimum permissions, and attribute API activity to that service account for audit.",
+      "docs_url": "https://docs.datadoghq.com/account_management/api-app-keys/"
+    },
+    {
+      "id": "freshdesk",
+      "name": "Freshdesk",
+      "category": "Customer Support",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Freshdesk account required. Requests authenticate with a personal API key, and Freshdesk added Service Accounts APIs in December 2026 to create service accounts and manage their API keys.",
+      "api_mcp_support": "Freshdesk REST API v2 for tickets, contacts and more.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent. Trial accounts get 50 API calls per minute.",
+      "what_happened": "Docs verified (2026-12-25). API limits are per minute and account wide, based on plan: 100 calls per minute on Growth, 400 on Pro and 700 on Enterprise, with lower sublimits per endpoint. An account can buy additional API calls. Audit log export is available through the API.",
+      "docs_url": "https://developers.freshdesk.com/api/#ratelimit"
+    },
+    {
+      "id": "zoho-crm",
+      "name": "Zoho CRM",
+      "category": "CRM & Sales",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Zoho CRM account and OAuth setup required.",
+      "api_mcp_support": "Zoho CRM REST API with OAuth 2.0.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Free Edition gets 5,000 API credits per 24 hours.",
+      "what_happened": "Docs verified (2026-12-25). API usage is counted in credits over a rolling 24 hour window, and the allowance depends on edition and user licenses. Standard edition gets 50,000 credits plus 250 per user license, capped at 100,000. The super admin can buy more credits from the API Dashboard. Concurrency limits also apply.",
+      "docs_url": "https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html"
+    },
+    {
+      "id": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "category": "Productivity & Files",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Microsoft 365 tenant and app registration required. Access depends on admin consent policies.",
+      "api_mcp_support": "Microsoft Graph APIs for Teams, chats and meetings, with resource-specific consent (RSC).",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Requires the organization Microsoft 365 licensing.",
+      "what_happened": "Docs verified (2026-12-25). RSC scopes app permissions to the specific team, chat or meeting where the app is installed. Team members can grant delegated RSC permissions, but only admins or resource owners can grant app-only RSC permissions, and admin policies can limit who may consent. Microsoft Graph throttling returns HTTP 429.",
+      "docs_url": "https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "category": "Productivity & Files",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Zoom account required. Internal apps use Server-to-Server OAuth with account ID, client ID and client secret, and account administrators authorize the scopes.",
+      "api_mcp_support": "Zoom REST APIs and Zoom MCP servers.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent.",
+      "what_happened": "Docs verified (2026-12-25). Server-to-Server OAuth needs no user interaction, and access tokens last one hour. Tokens stop working when the app is deactivated, which gives a quick off switch. Rate limits apply at account level and depend on plan, with higher limits for Business, Enterprise, Education and Partner accounts; going over returns HTTP 429.",
+      "docs_url": "https://developers.zoom.us/docs/internal-apps/s2s-oauth/"
+    },
+    {
+      "id": "calendly",
+      "name": "Calendly",
+      "category": "Productivity & Files",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Calendly account required. Personal access tokens are created under Developer tools with chosen scopes.",
+      "api_mcp_support": "Calendly API v2 with personal access tokens or OAuth, plus a Calendly-hosted MCP server.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "API available on the free plan with lower limits: 50 requests per user per minute, versus 500 on paid plans.",
+      "what_happened": "Docs verified (2026-12-25). Tokens are shown only once, a user can have up to 10, and tokens created by an organization admin give access to Calendly data for everyone in the organization. Creating event invitees through the API is limited to 5 per user per day on the free plan. The MCP server uses OAuth 2.1 with dynamic client registration.",
+      "docs_url": "https://developer.calendly.com/api-docs/overview/rate-limits.md"
+    },
+    {
+      "id": "sap-concur",
+      "name": "SAP Concur",
+      "category": "Finance, HR & Documents",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "SAP Concur company account and an administrator with the right role: Web Services Administrator on Professional Edition, or Can Administer on Standard Edition.",
+      "api_mcp_support": "SAP Concur platform APIs with OAuth 2.0.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Enterprise licensing.",
+      "what_happened": "Docs verified (2026-12-25). Company-level connections use a Company Request Token, which admins can generate or replace themselves with the Company Request Token self-service tool. Access and refresh tokens for the API also need a client ID and secret from the OAuth 2.0 Application Management tool.",
+      "docs_url": "https://developer.concur.com/api-reference/authentication/company-refresh-tool.html"
+    },
+    {
+      "id": "bill-com",
+      "name": "BILL",
+      "category": "Finance, HR & Documents",
+      "verdict": "caution",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "BILL account required. API access uses a developer app, and sign-in can require multi-factor authentication.",
+      "api_mcp_support": "BILL v3 API for AP, AR, and Spend & Expense, plus a BILL MCP Server in beta.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "Plan dependent. A separate sandbox is available for testing without moving real money.",
+      "what_happened": "Docs verified (2026-12-25). The API allows 20,000 requests per developer key per hour and 3 concurrent requests per developer key per organization. The AP and AR sync token gives limited API access and cannot use payment capabilities. The beta MCP server is read-only for now, limited to US-based organizations, and shows only what the user role allows.",
+      "docs_url": "https://developer.bill.com/docs/api-rate-limits.md"
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "category": "Finance, HR & Documents",
+      "verdict": "works",
+      "evidence": "docs_verified",
+      "last_checked": "2026-12-25",
+      "signup_friction": "Ramp business account required. A developer app is created in the Ramp app to get API credentials, and an Admin or Business Owner must approve apps that access the whole business.",
+      "api_mcp_support": "Ramp Developer API with OAuth 2.0 and scopes, plus Ramp MCP and Ramp CLI.",
+      "ban_risk": "Not field tested.",
+      "free_tier": "A separate sandbox with its own credentials is available for testing.",
+      "what_happened": "Docs verified (2026-12-25). Scopes follow resource:permission, such as transactions:read, and some endpoints also need a Ramp plan feature. Ramp MCP connections can be set to read-only at sign-in, and write requests with a read-only connection fail with HTTP 403. Client credentials tokens have business-wide access limited by their scopes.",
+      "docs_url": "https://docs.ramp.com/llms-guides/authorization.txt"
     }
   ]
 }

@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Works for Agents">
 <meta property="og:title" content="Works for Agents: which tools actually work for AI agents">
 <meta property="og:url" content="https://worksforaiagents.com/">
-<meta name="description" content="See which of your company's tools actually work with AI agents, and let us run a free pilot for your team. A checked directory of 55 business tools, with a free pilot before any payment.">
+<meta name="description" content="See which of your company's tools actually work with AI agents, and let us run a free pilot for your team. A checked directory of 71 business tools, with a free pilot before any payment.">
 <style>
 :root{
   --bg:#f5f5f7; --surface:#ffffff; --surface2:#f5f5f7; --text:#1d1d1f; --muted:#6e6e73;
@@ -204,8 +204,13 @@ pre{background:var(--code-bg);color:var(--code-fg);border-radius:16px;padding:18
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;color:var(--muted);font-size:13px;text-align:center}
 
+.safe-intro{max-width:720px;margin:-6px auto 24px;text-align:center}
+.safe-intro p{margin:0;color:var(--muted);font-size:18px;line-height:1.45}
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.safe .safe-ico{width:32px;height:32px;border-radius:50%;background:var(--works-bg);color:var(--works);display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+#safe-pilot{scroll-margin-top:70px}
 @media (max-width:900px){
-  .grid3{grid-template-columns:1fr}
+  .grid3,.safe-grid{grid-template-columns:1fr}
   .intake{grid-template-columns:1fr;padding:32px 26px;gap:28px}
   .cards{grid-template-columns:1fr}
 }
@@ -339,6 +344,19 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
         <h4>Who this is for</h4>
         <p style="margin:0;color:var(--muted)">Operations, IT, finance, support and customer teams at established companies that want AI agents to take routine work off people's plates, without a long internal build. If you are not sure where to start, the free audit is the place.</p>
       </div>
+    </div>
+
+    <h3 class="sub" id="safe-pilot">How a safe pilot works</h3>
+    <div class="safe-intro">
+      <p>Every pilot follows the same simple safeguards. They are designed to be easy for a smaller team without a dedicated IT person, and clear enough for IT, Security and Legal teams at larger companies to review.</p>
+    </div>
+    <div class="safe-grid">
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">1</div><h4>Start read-only, or in a test sandbox</h4><p>We begin on one workflow. At first the agent only reads, or works in a test copy of your system, so nothing in your live tools changes while we learn how your team works.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">2</div><h4>A dedicated login with limited access</h4><p>The agent uses its own login, separate from your staff accounts, with access only to what that one workflow needs. Your team owns that login and can remove it at any time.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">3</div><h4>A person approves before anything is sent or changed</h4><p>When the agent prepares a reply, an update or any other change, a named person on your team reviews it and approves it first.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">4</div><h4>A full log of every action</h4><p>Every step the agent takes is recorded in a log your team can read, including who approved it, so you can always see what happened.</p></div>
+      <div class="ocard safe"><div class="safe-ico" aria-hidden="true">5</div><h4>An instant off switch</h4><p>If anything looks wrong, your team can pause or stop the agent straight away, and we test that off switch together during the pilot.</p></div>
+      <div class="ocard safe sheet"><div class="safe-ico" aria-hidden="true">&#10003;</div><h4>A 1-page stack sheet for your own tools</h4><p>For each company, we prepare a one-page sheet covering your own tools: which are ready for agents, which need care, and the safest workflow to start with. It is written for your team, not a generic checklist.</p></div>
     </div>
 
     <h3 class="sub" id="faq">Questions company leaders often ask</h3>

@@ -24,7 +24,7 @@ ok(fs.readFileSync(path.join(base,"data/services.json"),"utf8") === fs.readFileS
 let ft = 0, dv = 0;
 if (a) {
   const list = a.services || [];
-  ok(list.length >= 50 && list.length <= 55, "entry count out of range: " + list.length);
+  ok(list.length >= 50 && list.length <= 71, "entry count out of range: " + list.length);
   const ids = new Set();
   for (const s of list) {
     for (const f of REQUIRED) ok(typeof s[f] === "string" && s[f].trim() !== "", (s.id || "?") + ": missing/empty " + f);
@@ -63,7 +63,7 @@ ok(embedded && a && JSON.stringify(embedded) === JSON.stringify(a), "embedded da
 ok(html.includes('<meta name="wfa-contact-email" content="hello@worksforaiagents.com">'), "contact email not set to hello@worksforaiagents.com");
 ok(html.includes('<link rel="canonical" href="https://worksforaiagents.com/">'), "canonical URL missing");
 ok(!html.includes("YOUR-SITE"), "YOUR-SITE placeholder still present");
-for (const needle of ["id=\"q\"", "f-category", "f-verdict", "f-evidence", "id=\"stats\"", "id=\"cards\"", "curl -s", "urllib.request", 'id="done-for-you"', 'id="faq"', 'id="pilot-form"', 'href="#done-for-you"', 'wfa-contact-email', 'id="reset"']) ok(html.includes(needle), "index.html missing " + needle);
+for (const needle of ['id="safe-pilot"', "id=\"q\"", "f-category", "f-verdict", "f-evidence", "id=\"stats\"", "id=\"cards\"", "curl -s", "urllib.request", 'id="done-for-you"', 'id="faq"', 'id="pilot-form"', 'href="#done-for-you"', 'wfa-contact-email', 'id="reset"']) ok(html.includes(needle), "index.html missing " + needle);
 
 // Internal links and anchors
 const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
