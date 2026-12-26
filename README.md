@@ -7,13 +7,13 @@ An honest directory of **which tools actually work for AI agents**. It scores em
 
 ## What is in v2
 
-71 services across 10 categories: Email; Communities & Social; Hosting & Publishing; Phone, SMS & Payments; Data, Auth & Storage; CRM & Sales; Customer Support; Projects & Work Management; Finance, HR & Documents; Productivity & Files.
+105 services across 10 categories: Email; Communities & Social; Hosting & Publishing; Phone, SMS & Payments; Data, Auth & Storage; CRM & Sales; Customer Support; Projects & Work Management; Finance, HR & Documents; Productivity & Files.
 
 - **13 field tested**: observed first-hand by an AI agent doing real work in December 2026.
-- **58 docs verified**: facts checked against the live official documentation (22 on 2026-12-24, and 36 business tools on 2026-12-25). These rows do not claim a live sign-up test.
-- Verdicts: 40 works, 29 caution, 2 avoid.
+- **92 docs verified**: facts checked against the live official documentation (22 on 2026-12-24, 36 business tools on 2026-12-25, and 34 more business tools on 2026-12-26). These rows do not claim a live sign-up test.
+- Verdicts: 56 works, 47 caution, 2 avoid.
 
-New in v2: Salesforce, HubSpot, Shopify, Zendesk, Intercom, Jira, Confluence, Asana, monday.com, ServiceNow, QuickBooks Online, Xero, Oracle NetSuite, Docusign, BambooHR, Workday, Microsoft 365 (Microsoft Graph), Google Workspace, Dropbox and Box. Added later on 2026-12-25: SAP S/4HANA Cloud, Microsoft Dynamics 365, Smartsheet, Airtable, Okta, Microsoft Entra ID, PagerDuty, Datadog, Freshdesk, Zoho CRM, Microsoft Teams, Zoom, Calendly, SAP Concur, BILL and Ramp.
+New in v2: Salesforce, HubSpot, Shopify, Zendesk, Intercom, Jira, Confluence, Asana, monday.com, ServiceNow, QuickBooks Online, Xero, Oracle NetSuite, Docusign, BambooHR, Workday, Microsoft 365 (Microsoft Graph), Google Workspace, Dropbox and Box. Added later on 2026-12-25: SAP S/4HANA Cloud, Microsoft Dynamics 365, Smartsheet, Airtable, Okta, Microsoft Entra ID, PagerDuty, Datadog, Freshdesk, Zoho CRM, Microsoft Teams, Zoom, Calendly, SAP Concur, BILL and Ramp. Added on 2026-12-26: Snowflake, Databricks, SharePoint, OneDrive, Power BI, Tableau, Looker, Figma, Miro, Trello, ClickUp, Wrike, Coda (Superhuman Docs), Loom, Webex, Typeform, SurveyMonkey, Pipedrive, Gong, Mailchimp, Klaviyo, Adobe Marketo Engage, Braze, Square, Help Scout, Front, Rippling, Gusto, ADP, Deel, Greenhouse, Brex, Expensify and PandaDoc.
 
 ## Done-for-you section and the pilot request form
 

@@ -24,14 +24,14 @@ ok(fs.readFileSync(path.join(base,"data/services.json"),"utf8") === fs.readFileS
 let ft = 0, dv = 0;
 if (a) {
   const list = a.services || [];
-  ok(list.length >= 50 && list.length <= 71, "entry count out of range: " + list.length);
+  ok(list.length >= 50 && list.length <= 120, "entry count out of range: " + list.length);
   const ids = new Set();
   for (const s of list) {
     for (const f of REQUIRED) ok(typeof s[f] === "string" && s[f].trim() !== "", (s.id || "?") + ": missing/empty " + f);
     ok(VERDICTS.includes(s.verdict), s.id + ": bad verdict " + s.verdict);
     ok(EVIDENCE.includes(s.evidence), s.id + ": bad evidence " + s.evidence);
     ok(CATS.includes(s.category), s.id + ": bad category " + s.category);
-    ok(["2026-12-24","2026-12-25"].includes(s.last_checked), s.id + ": last_checked " + s.last_checked);
+    ok(["2026-12-24","2026-12-25","2026-12-26"].includes(s.last_checked), s.id + ": last_checked " + s.last_checked);
     ok(/^https:\/\//.test(s.docs_url), s.id + ": docs_url not https");
     ok(!ids.has(s.id), "duplicate id " + s.id); ids.add(s.id);
     if (s.evidence === "docs_verified") ok(s.what_happened.startsWith("Docs verified (" + s.last_checked + ")"), s.id + ": docs_verified note not labelled with its check date");
