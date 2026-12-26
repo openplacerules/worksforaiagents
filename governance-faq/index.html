@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d1d1f%22/><path d=%22M9 17l4.5 4.5L23 11%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<title>One approved AI tool and the second laptop: governance FAQ | Works for Agents</title>
+<link rel="canonical" href="https://worksforaiagents.com/governance-faq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Works for Agents">
+<meta property="og:title" content="One approved AI tool and the second laptop: governance FAQ">
+<meta property="og:url" content="https://worksforaiagents.com/governance-faq/">
+<meta name="description" content="Why staff at companies that allow only one AI assistant end up on a second laptop, and how to bring that work back under IT's view using the business tools the company already approves.">
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --surface2:#f5f5f7; --text:#1d1d1f; --muted:#6e6e73;
+  --border:rgba(0,0,0,.08); --hair:rgba(0,0,0,.06); --accent:#0071e3; --accent-hover:#0077ed; --accent-soft:rgba(0,113,227,.12);
+  --works:#1d7a3e; --works-bg:#e6f4ea; --caution:#9a6200; --caution-bg:#fdf1dc;
+  --avoid:#c4302b; --avoid-bg:#fbe9e7; --code-bg:#1d1d1f; --code-fg:#f5f5f7;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+  --glass:rgba(251,251,253,.78);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#1c1c1e; --surface2:#2c2c2e; --text:#f5f5f7; --muted:#a1a1a6;
+    --border:rgba(255,255,255,.12); --hair:rgba(255,255,255,.08); --accent:#2997ff; --accent-hover:#47a3ff; --accent-soft:rgba(41,151,255,.18);
+    --works:#5fd08f; --works-bg:#12301f; --caution:#f0b955; --caution-bg:#33280f;
+    --avoid:#ff8a80; --avoid-bg:#3a1715; --code-bg:#1c1c1e; --code-fg:#f5f5f7;
+    --shadow:none; --glass:rgba(22,22,23,.78); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#1c1c1e; --surface2:#2c2c2e; --text:#f5f5f7; --muted:#a1a1a6;
+  --border:rgba(255,255,255,.12); --hair:rgba(255,255,255,.08); --accent:#2997ff; --accent-hover:#47a3ff; --accent-soft:rgba(41,151,255,.18);
+  --works:#5fd08f; --works-bg:#12301f; --caution:#f0b955; --caution-bg:#33280f;
+  --avoid:#ff8a80; --avoid-bg:#3a1715; --code-bg:#1c1c1e; --code-fg:#f5f5f7;
+  --shadow:none; --glass:rgba(22,22,23,.78); color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.003em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* Header: quiet, frosted, like a calm product page */
+header.top{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;color:var(--text);letter-spacing:-.01em}
+.logo{width:24px;height:24px;border-radius:7px;background:var(--text);color:var(--bg);display:grid;place-items:center}
+.logo svg{width:14px;height:14px;display:block}
+.topnav{display:flex;gap:4px;align-items:center;font-size:13.5px}
+.topnav a{color:var(--text);padding:6px 11px;border-radius:999px;opacity:.82;transition:background .15s,opacity .15s}
+.topnav a:hover{background:rgba(127,127,127,.12);opacity:1;text-decoration:none}
+.topnav .nav-cta{background:var(--accent);color:#fff;opacity:1;font-weight:500;margin-left:6px}
+.topnav .nav-cta:hover{background:var(--accent-hover)}
+.iconbtn{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13.5px}
+.iconbtn:hover{background:rgba(127,127,127,.12);color:var(--text)}
+
+/* Hero */
+.hero{padding:96px 0 64px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--accent);margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1.06;margin:0 auto 22px;letter-spacing:-.028em;font-weight:700;max-width:920px}
+.hero p{margin:0 auto;max-width:680px;color:var(--muted);font-size:clamp(18px,2vw,21px);line-height:1.45;letter-spacing:-.01em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:34px}
+.hero-note{margin-top:18px!important;font-size:14px!important;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 24px;font:inherit;font-weight:500;font-size:17px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:var(--accent);padding-left:4px;padding-right:4px}
+.btn-ghost::after{content:" \203A";margin-left:5px;font-size:1.15em;line-height:1}
+.btn-ghost:hover{text-decoration:underline}
+.btn-outline{background:var(--surface);color:var(--text);border-color:var(--border)}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin:64px auto 0;max-width:900px;padding-top:28px;border-top:1px solid var(--border)}
+.stat{flex:1 1 120px;padding:4px 12px;text-align:center}
+.stat + .stat{border-left:1px solid var(--hair)}
+.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.stat span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+
+/* Sections */
+.section-head{text-align:center;max-width:720px;margin:0 auto 36px}
+.section-head h2{font-size:clamp(28px,3.8vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-.025em;font-weight:700}
+.section-head p{margin:0;color:var(--muted);font-size:19px;line-height:1.45}
+#directory{padding:72px 0 24px;scroll-margin-top:60px}
+
+/* Search and filters */
+.controls{position:sticky;top:52px;z-index:10;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:14px;border:1px solid var(--border);border-radius:20px;margin-bottom:18px}
+.searchrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+#q{flex:1;min-width:0;padding:12px 16px 12px 42px;border:1px solid transparent;border-radius:12px;background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px 50%;color:var(--text);font:inherit;font-size:16px;outline:none;transition:box-shadow .15s,background-color .15s}
+:root[data-theme="dark"] #q{background-color:var(--surface2)}
+#q:focus{box-shadow:0 0 0 4px var(--accent-soft);border-color:var(--accent)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none}
+.resetbtn{flex:none;border:0;background:transparent;color:var(--accent);font:inherit;font-size:15px;padding:8px 10px;border-radius:999px;cursor:pointer}
+.resetbtn:hover{background:var(--accent-soft)}
+.filters{display:grid;gap:8px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flabel{font-size:13px;color:var(--muted);min-width:70px;margin-right:4px}
+.pill{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{border-color:rgba(127,127,127,.4)}
+.pill[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+#f-verdict .pill[data-value="works"][aria-pressed="true"]{background:var(--works);border-color:var(--works);color:#fff}
+#f-verdict .pill[data-value="caution"][aria-pressed="true"]{background:var(--caution);border-color:var(--caution);color:#fff}
+#f-verdict .pill[data-value="avoid"][aria-pressed="true"]{background:var(--avoid);border-color:var(--avoid);color:#fff}
+#f-verdict .pill[data-value="works"]::before,#f-verdict .pill[data-value="caution"]::before,#f-verdict .pill[data-value="avoid"]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+#f-verdict .pill[data-value="works"]::before{background:var(--works)}
+#f-verdict .pill[data-value="caution"]::before{background:#e0a020}
+#f-verdict .pill[data-value="avoid"]::before{background:var(--avoid)}
+#f-verdict .pill[aria-pressed="true"]::before{background:#fff}
+.count{color:var(--muted);font-size:14px;margin:0 4px 14px}
+
+/* Directory as calm, expandable cards */
+.tablewrap{display:none}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s}
+.card:hover{border-color:rgba(127,127,127,.28)}
+.card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:18px 20px}
+.card summary::-webkit-details-marker{display:none}
+.card summary:focus-visible{outline:3px solid var(--accent-soft);outline-offset:-3px}
+.card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.card .cat{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.card .chev{grid-column:1 / -1;display:none}
+.card summary::after{content:"";grid-column:2;grid-row:1;display:none}
+.card .more{grid-column:1 / -1;color:var(--accent);font-size:13.5px;margin-top:4px}
+.card .more::after{content:" \203A";margin-left:4px}
+.card[open] .more{display:none}
+.card .less{display:none}
+.card[open] .less{display:inline;grid-column:1 / -1;color:var(--accent);font-size:13.5px;margin-top:4px}
+.card dl{margin:0;padding:4px 20px 20px;display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font-size:14.5px;border-top:1px solid var(--hair);padding-top:16px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;opacity:.9}
+.v-works{color:var(--works);background:var(--works-bg)}
+.v-caution{color:var(--caution);background:var(--caution-bg)}
+.v-avoid{color:var(--avoid);background:var(--avoid-bg)}
+.ev{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ev-field_tested{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+.empty{padding:48px 30px;text-align:center;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:18px}
+
+/* Offer */
+.offer{margin:88px 0 0;scroll-margin-top:60px}
+.offer-head{max-width:760px;margin:0 auto;text-align:center}
+.offer-head h2{font-size:clamp(28px,3.8vw,44px);margin:0 0 14px;letter-spacing:-.025em;line-height:1.1;font-weight:700}
+.offer-head p{color:var(--muted);font-size:19px;line-height:1.45;margin:0}
+.promise{display:flex;gap:16px;align-items:flex-start;max-width:760px;margin:36px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.promise .tick{flex:none;width:32px;height:32px;border-radius:50%;background:var(--works-bg);color:var(--works);display:grid;place-items:center;font-weight:700}
+.promise b{display:block;font-size:18px;margin-bottom:4px;letter-spacing:-.01em}
+.promise span{color:var(--muted)}
+.offer h3.sub{font-size:24px;margin:64px 0 20px;letter-spacing:-.02em;text-align:center;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ocard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow)}
+.ocard h4{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.ocard p{margin:0;color:var(--muted);font-size:15.5px}
+.step .num{width:32px;height:32px;border-radius:50%;background:var(--surface2);color:var(--text);display:grid;place-items:center;font-weight:600;margin-bottom:14px;border:1px solid var(--border)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{padding-left:28px;position:relative;font-size:15.5px}
+.checks li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--works);font-weight:700}
+.fitbox{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow)}
+.fitbox h4{margin:0 0 8px;font-size:18px}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--border);padding:4px 0}
+.faq details:first-child{border-top:1px solid var(--border)}
+.faq summary{cursor:pointer;font-weight:500;font-size:17px;padding:16px 32px 16px 4px;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:22px;font-weight:300}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 4px 18px;color:var(--muted);font-size:16px}
+#faq{scroll-margin-top:70px}
+
+/* Pilot intake */
+.intake{margin-top:72px;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:44px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.1fr;gap:44px;scroll-margin-top:70px}
+.intake h3{margin:0 0 10px;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+.intake .lead{color:var(--muted);margin:0 0 18px;font-size:17px}
+.intake ul{margin:0 0 18px;padding:0;list-style:none;color:var(--text);font-size:15.5px;display:grid;gap:10px}
+.intake ul li{padding-left:28px;position:relative}
+.intake ul li::before{content:"\2713";position:absolute;left:0;color:var(--works);font-weight:700}
+.mailto-alt{font-size:15px;margin:0}
+.placeholder-note{margin-top:14px;border:1px dashed var(--caution);background:var(--caution-bg);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.pilot-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pilot-form label{display:block;font-size:13.5px;font-weight:500;margin-bottom:6px;color:var(--muted)}
+.pilot-form input,.pilot-form textarea{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;font-size:16px}
+.pilot-form input:focus,.pilot-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.pilot-form .full{grid-column:1 / -1}
+.pilot-form textarea{min-height:96px;resize:vertical}
+.pilot-form .btn{width:100%}
+.form-status{grid-column:1 / -1;font-size:14px;color:var(--muted);margin:0;text-align:center}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.email-text{font-weight:600;color:var(--text);user-select:all;-webkit-user-select:all;white-space:nowrap}
+.copybtn{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:8px 2px;min-height:36px;cursor:pointer;text-decoration:underline}
+.pilot-ready{border:1px solid var(--border);background:var(--surface2);border-radius:16px;padding:18px;display:grid;gap:10px}
+.pilot-ready[hidden]{display:none}
+.pilot-ready p{margin:0;font-size:15px}
+.pilot-ready-title{font-weight:600;font-size:17px!important}
+.pilot-ready textarea{width:100%;min-height:150px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:15px;resize:vertical}
+.pilot-ready-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pilot-ready-actions .btn{width:auto;flex:1 1 160px}
+
+/* Method and API, kept quiet */
+section.block{margin:96px 0 0;scroll-margin-top:60px}
+section.block h2{font-size:28px;margin:0 0 18px;letter-spacing:-.02em;text-align:center;font-weight:600}
+section.block p{color:var(--muted);max-width:820px;margin-left:auto;margin-right:auto}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend div{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px}
+.legend h3{margin:0 0 8px;font-size:15px}
+.legend p{margin:0;font-size:15px}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:16px;padding:18px 20px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px auto;max-width:900px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;color:var(--muted);font-size:13px;text-align:center}
+
+.safe-intro{max-width:720px;margin:-6px auto 24px;text-align:center}
+.safe-intro p{margin:0;color:var(--muted);font-size:18px;line-height:1.45}
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.safe .safe-ico{width:32px;height:32px;border-radius:50%;background:var(--works-bg);color:var(--works);display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+#safe-pilot{scroll-margin-top:70px}
+@media (max-width:900px){
+  .grid3,.safe-grid{grid-template-columns:1fr}
+  .intake{grid-template-columns:1fr;padding:32px 26px;gap:28px}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding:64px 0 44px}
+  .grid2,.legend,.pilot-form{grid-template-columns:1fr}
+  .topbar{flex-wrap:wrap;padding:8px 0}
+  .topnav{flex-wrap:wrap;gap:2px}
+  .topnav .hide-sm{display:none}
+  .controls{position:static;border-radius:16px;padding:12px}
+  .flabel{min-width:100%;margin-bottom:2px}
+  .stat{flex:1 1 30%}
+  .stat + .stat{border-left:0}
+  .card dl{grid-template-columns:1fr;gap:2px 0}
+  .card dd{margin-bottom:8px}
+  .card summary{grid-template-columns:1fr;padding:16px 18px}
+  .card .meta{justify-content:flex-start}
+  .offer h3.sub{margin-top:48px}
+}
+.card dd a, td small a, #api p a{display:inline-block;padding:6px 2px;margin:-6px 0}
+
+/* Governance FAQ page */
+.ghero{padding:80px 0 24px;text-align:center}
+.ghero h1{font-size:clamp(32px,5vw,56px);line-height:1.08;margin:0 auto 20px;letter-spacing:-.028em;font-weight:700;max-width:860px}
+.ghero p{margin:0 auto;max-width:680px;color:var(--muted);font-size:clamp(18px,2vw,21px);line-height:1.45}
+.gbody{max-width:760px;margin:0 auto}
+.gbody h2{font-size:28px;margin:64px 0 16px;letter-spacing:-.02em;font-weight:600}
+.gbody p,.gbody li{font-size:17px;line-height:1.55}
+.gbody p{color:var(--text);margin:0 0 16px}
+.gbody ul,.gbody ol{padding-left:24px;margin:0 0 16px}
+.gbody li{margin:0 0 10px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 16px}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.gcard h3{margin:0 0 8px;font-size:17px}
+.gcard p{margin:0;color:var(--muted);font-size:15.5px}
+.gfaq{margin-top:8px}
+.gback{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:56px}
+.btn{display:inline-block;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:500}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--accent);padding-left:4px;padding-right:4px}
+.btn-ghost::after{content:" \203A";margin-left:5px;font-size:1.15em;line-height:1}
+@media (max-width:900px){.gcards{grid-template-columns:1fr}}
+@media (max-width:760px){.ghero{padding:56px 0 16px}.gbody h2{margin-top:48px;font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="../" style="text-decoration:none"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg></span> Works for Agents</a>
+    <nav class="topnav">
+      <a href="../#directory">Directory</a>
+      <a href="../#done-for-you" class="hide-sm">How we help</a>
+      <a href="../#faq" class="hide-sm">FAQ</a>
+      <a class="nav-cta" href="../#pilot">Free pilot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ghero">
+    <span class="eyebrow">Governance FAQ</span>
+    <h1>One approved AI tool, and the second laptop</h1>
+    <p>Why staff at companies that allow only one AI assistant sometimes work around it, and how to bring that work back under IT's view using tools the company already approves.</p>
+  </section>
+
+  <div class="gbody">
+    <h2>The situation</h2>
+    <p>Some companies allow only one AI assistant, often Microsoft Copilot, for AI work. The reason is sensible: keep company data in one governed place and reduce the chance of leaks.</p>
+    <p>The trouble shows up in daily work. When the approved assistant is slow on some tasks, makes mistakes, or struggles with a workflow such as email, some people quietly use a second laptop or personal device with other AI tools. Many of them conclude that the technology is not ready yet.</p>
+    <p>This is a pattern many IT and operations leaders will recognize: a single approved tool that does not fit every job, and shadow tools filling the gap.</p>
+
+    <h2>The real problem</h2>
+    <p>The choice is often framed as two bad options:</p>
+    <ol>
+      <li>Lock everyone into one approved assistant, even when it struggles with the work people actually do.</li>
+      <li>Let people bring their own AI tools, and lose sight of where company data goes.</li>
+    </ol>
+    <p>There is a third option. Most companies already pay for a stack of business tools: email and documents, CRM, support desks, project trackers, finance and HR systems. Many of those tools now offer official APIs or MCP servers that AI agents can use, with permissions, admin controls and logs. Others have approval steps, plan limits or gaps that matter before anyone connects an agent.</p>
+    <p>The hard part is knowing which is which.</p>
+
+    <h2>How Works for Agents helps</h2>
+    <p>We help IT and operations teams see which of their existing, already approved tools work cleanly with AI agents, and where the gotchas are.</p>
+    <div class="gcards">
+      <div class="gcard"><h3>The directory</h3><p>Business tools with a plain verdict (Works, Caution or Avoid), how an agent connects, what admin approval is needed, and the limits in the official docs. Every row links to its source and shows the date it was checked.</p></div>
+      <div class="gcard"><h3>Stack sheets</h3><p>One company's own tool list turned into a one-page view: which tools are ready for a governed agent pilot, which need an admin step or a plan check, and which are not a good fit yet.</p></div>
+      <div class="gcard"><h3>A safe pilot</h3><p>Start small: one workflow, read-only or limited access, human approval for important actions, a log of every action, and a clear way to switch access off.</p></div>
+    </div>
+    <p>The goal is not to replace the approved assistant. It is to give IT a clear map, so teams can run safe, governed pilots on tools the company already trusts, instead of forcing every task through one tool or losing control to shadow laptops.</p>
+
+    <h2>What this is not</h2>
+    <ul>
+      <li>We are not an AI assistant, and we do not ask anyone to swap Copilot, Claude or any other assistant for something of ours.</li>
+      <li>We do not rank assistants against each other. Assistants differ by task, and that is exactly why the tools around them matter.</li>
+      <li>We do not encourage shadow AI. We help bring the work people are already trying to do back under IT's view and rules.</li>
+    </ul>
+
+    <h2>Questions leaders ask</h2>
+    <div class="faq gfaq">
+      <details><summary>Our company only allows one AI assistant. Can you still help?</summary><p>Yes. We start from the business tools you already approve, such as your CRM, support desk, documents, finance or HR systems. We show which of them offer official, permission-aware ways for an agent to work, and where the limits are. Your choice of assistant stays yours.</p></details>
+      <details><summary>Why do employees use outside AI tools on personal devices?</summary><p>Often because the approved option does not handle a specific task well, such as drafting and sorting email. The answer is rarely to ignore it. It helps to see which approved tools can support that workflow safely, and to pilot one of them with IT involved.</p></details>
+      <details><summary>Does this mean opening our data to AI agents?</summary><p>No. Agents should only get the access you approve, ideally through official connections that follow each user's existing permissions. We recommend starting read-only or with limited access, with human approval for important actions.</p></details>
+      <details><summary>How does this keep IT in control?</summary><p>Access goes through official connections and admin consent where the tool requires it, ideally with a dedicated login limited to one workflow. A named person approves anything that is sent or changed, every action is logged, and your team can remove access at any time.</p></details>
+      <details><summary>What does a stack sheet show?</summary><p>One page for your tool list. For each tool: whether it works cleanly with agents, what admin approval or plan it needs, the main gotcha, and a suggested first pilot workflow. We can prepare a first version from public information, so your team does not need to do upfront work.</p></details>
+      <details><summary>How do you know which tools work?</summary><p>The public directory is our proof of work. Each row says whether it was field tested first-hand or checked against the official documentation, and links to the source.</p></details>
+    </div>
+
+    <div class="gback">
+      <a class="btn btn-primary" href="../#directory">Browse the directory</a>
+      <a class="btn btn-ghost" href="../#safe-pilot">How a safe pilot works</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Works for Agents. Independent agent field tests and docs checks. Data licensed CC BY 4.0. Contact: <span class="email-text">hello@worksforaiagents.com</span> &middot; <a href="../">Home</a>
+  </div>
+</footer>
+</body>
+</html>
