@@ -191,6 +191,15 @@ header.top{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-back
 .pilot-form .btn{width:100%}
 .form-status{grid-column:1 / -1;font-size:14px;color:var(--muted);margin:0;text-align:center}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.email-text{font-weight:600;color:var(--text);user-select:all;-webkit-user-select:all;white-space:nowrap}
+.copybtn{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:8px 2px;min-height:36px;cursor:pointer;text-decoration:underline}
+.pilot-ready{border:1px solid var(--border);background:var(--surface2);border-radius:16px;padding:18px;display:grid;gap:10px}
+.pilot-ready[hidden]{display:none}
+.pilot-ready p{margin:0;font-size:15px}
+.pilot-ready-title{font-weight:600;font-size:17px!important}
+.pilot-ready textarea{width:100%;min-height:150px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:15px;resize:vertical}
+.pilot-ready-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pilot-ready-actions .btn{width:auto;flex:1 1 160px}
 
 /* Method and API, kept quiet */
 section.block{margin:96px 0 0;scroll-margin-top:60px}
@@ -200,7 +209,7 @@ section.block p{color:var(--muted);max-width:820px;margin-left:auto;margin-right
 .legend div{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px}
 .legend h3{margin:0 0 8px;font-size:15px}
 .legend p{margin:0;font-size:15px}
-pre{background:var(--code-bg);color:var(--code-fg);border-radius:16px;padding:18px 20px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px auto;max-width:900px}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:16px;padding:18px 20px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px auto;max-width:900px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;color:var(--muted);font-size:13px;text-align:center}
 
@@ -231,6 +240,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   .card .meta{justify-content:flex-start}
   .offer h3.sub{margin-top:48px}
 }
+.card dd a, td small a, #api p a{display:inline-block;padding:6px 2px;margin:-6px 0}
 </style>
 </head>
 <body>
@@ -244,7 +254,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
       <a href="#method" class="hide-sm">Method</a>
       <a href="data/services.json" class="hide-sm">Data</a>
       <button class="iconbtn hide-sm" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
-      <a class="nav-cta" href="mailto:hello@worksforaiagents.com?subject=Free%20pilot%20request">Free pilot</a>
+      <a class="nav-cta" href="#pilot">Free pilot</a>
     </nav>
   </div>
 </header>
@@ -255,7 +265,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
     <h1>See which of your company's tools actually work with AI agents, and let us run a free pilot for your team.</h1>
     <p>We check the software your staff already uses, like Salesforce, Zendesk, Microsoft 365 and Workday, and show where AI agents work well and where they get stuck. Then we set up one real workflow for your team, free, with nothing to pay until it works.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:hello@worksforaiagents.com?subject=Free%20pilot%20request">Start a free pilot</a>
+      <a class="btn btn-primary" href="#pilot">Start a free pilot</a>
       <a class="btn btn-ghost" href="#directory">Browse the directory</a>
     </div>
     <p class="hero-note">No payment and no commitment until the pilot works on your own tools.</p>
@@ -379,18 +389,28 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
           <li>No payment or commitment until it works</li>
           <li>Plain-English findings for decision makers</li>
         </ul>
-        <p class="mailto-alt">Prefer email? Write to <a href="mailto:hello@worksforaiagents.com?subject=Free%20pilot%20request">hello@worksforaiagents.com</a>.</p>
-        <div class="placeholder-note" id="contact-placeholder"><strong>Before launch:</strong> no contact address is set yet. Add the chosen contact email in the <code>wfa-contact-email</code> setting at the top of the page. Until then, this form does not send anything.</div>
+        <p class="mailto-alt">Prefer email? Write to <span class="email-text">hello@worksforaiagents.com</span><br><button class="copybtn" type="button" data-copy="hello@worksforaiagents.com">Copy email address</button></p>
+        <div class="placeholder-note" id="contact-placeholder" hidden><strong>Before launch:</strong> no contact address is set yet. Add the chosen contact email in the <code>wfa-contact-email</code> setting at the top of the page. Until then, this form does not send anything.</div>
       </div>
       <form class="pilot-form" id="pilot-form" novalidate>
         <div><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" required></div>
         <div><label for="pf-company">Company</label><input id="pf-company" name="company" autocomplete="organization" required></div>
         <div class="full"><label for="pf-email">Work email</label><input id="pf-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="full"><label for="pf-tools">Main tools your team uses</label><input id="pf-tools" name="tools" placeholder="For example: Salesforce, Zendesk, Microsoft 365"></div>
+        <div class="full"><label for="pf-tools">Main tools your team uses</label><input id="pf-tools" name="tools" placeholder="Salesforce, Zendesk, Microsoft 365"></div>
         <div class="full"><label for="pf-task">One workflow you would like an agent to handle</label><textarea id="pf-task" name="task"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="pf-website">Leave this empty</label><input id="pf-website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="full"><button class="btn btn-primary" type="submit">Request free audit and pilot</button></div>
         <p class="form-status full" id="pilot-status" role="status" aria-live="polite"></p>
+        <div class="pilot-ready full" id="pilot-ready" hidden>
+          <p class="pilot-ready-title">One last step: send us your request</p>
+          <p>Your request is ready below, but it has not been sent yet. Copy it and email it to <span class="email-text">hello@worksforaiagents.com</span>, and we will reply with next steps.</p>
+          <textarea id="pilot-ready-text" readonly aria-label="Your pilot request, ready to copy"></textarea>
+          <div class="pilot-ready-actions">
+            <button class="btn btn-primary" type="button" id="pilot-copy-request">Copy request</button>
+            <button class="copybtn" type="button" id="pilot-copy-address" data-copy="hello@worksforaiagents.com">Copy email address</button>
+          </div>
+          <p class="form-status" id="pilot-copy-status" role="status" aria-live="polite"></p>
+        </div>
       </form>
     </div>
   </section>
@@ -426,7 +446,7 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
 
 <footer>
   <div class="wrap">
-    Works for Agents. Independent agent field tests and docs checks. Last updated <span id="updated">2026-12-24</span>. Data licensed CC BY 4.0. Contact: <a href="mailto:hello@worksforaiagents.com">hello@worksforaiagents.com</a>
+    Works for Agents. Independent agent field tests and docs checks. Last updated <span id="updated">2026-12-24</span>. Data licensed CC BY 4.0. Contact: <span class="email-text">hello@worksforaiagents.com</span>
   </div>
 </footer>
 
@@ -559,8 +579,9 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
     render();
   });
 
-  // Pilot intake. The contact address is read from <meta name="wfa-contact-email">.
-  // While it is empty, the form sends nothing and says so.
+  // Pilot intake. Submitting keeps the visitor on this page (no mailto jump, which
+  // opens an unexpected app on many phones). Online delivery is not connected yet,
+  // so the form prepares the request and asks the visitor to email it to the contact address.
   (function () {
     var form = document.getElementById("pilot-form");
     if (!form) return;
@@ -568,8 +589,36 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
     var contact = meta ? (meta.getAttribute("content") || "").trim() : "";
     var note = document.getElementById("contact-placeholder");
     var status = document.getElementById("pilot-status");
+    var ready = document.getElementById("pilot-ready");
+    var readyText = document.getElementById("pilot-ready-text");
+    var copyStatus = document.getElementById("pilot-copy-status");
     var configured = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     if (configured && note) note.hidden = true;
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (document.getElementById("pf-website").value) return;
@@ -586,12 +635,43 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
       }
       var tools = document.getElementById("pf-tools").value.trim();
       var task = document.getElementById("pf-task").value.trim();
-      var body = "Name: " + name + "\nCompany: " + company + "\nWork email: " + email +
+      readyText.value = "To: " + contact + "\nSubject: Free stack audit and pilot request from " + company +
+        "\n\nName: " + name + "\nCompany: " + company + "\nWork email: " + email +
         "\nMain tools: " + tools + "\nWorkflow: " + task + "\n";
-      window.location.href = "mailto:" + contact + "?subject=" +
-        encodeURIComponent("Free stack audit and pilot request from " + company) + "&body=" + encodeURIComponent(body);
-      status.textContent = "Your email app should open with the request ready to send.";
+      ready.hidden = false;
+      status.textContent = "";
+      copyStatus.textContent = "";
+      ready.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    document.getElementById("pilot-copy-request").addEventListener("click", function () {
+      copyText(readyText.value, function (ok) {
+        if (ok) {
+          copyStatus.textContent = "Copied. Paste it into an email to " + contact + ".";
+        } else {
+          readyText.focus();
+          readyText.select();
+          copyStatus.textContent = "Please copy the selected text, then paste it into an email to " + contact + ".";
+        }
+      });
+    });
+
+    var copyButtons = document.querySelectorAll("[data-copy]");
+    for (var i = 0; i < copyButtons.length; i++) {
+      copyButtons[i].addEventListener("click", function () {
+        var btn = this;
+        var label = btn.textContent;
+        copyText(btn.getAttribute("data-copy"), function (ok) {
+          var target = btn.id === "pilot-copy-address" ? copyStatus : null;
+          if (target) {
+            target.textContent = ok ? "Email address copied." : "Please copy the address shown above.";
+          } else {
+            btn.textContent = ok ? "Copied" : "Select the address to copy";
+            setTimeout(function () { btn.textContent = label; }, 2000);
+          }
+        });
+      });
+    }
   })();
 
   document.getElementById("theme").addEventListener("click", function () {

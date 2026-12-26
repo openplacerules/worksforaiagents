@@ -27,7 +27,8 @@ The form reads the contact address from this line near the top of `index.templat
 
 - The contact address is now set to `hello@worksforaiagents.com`.
 - While `content` is empty, the page shows a "Before launch" note, and the form sends nothing.
-- Once a contact address is filled in, the note is hidden and the form opens the visitor's email app with the request filled in (a mailto link).
+- Once a contact address is filled in, the note is hidden. The "Free pilot" and "Start a free pilot" buttons scroll to the on-page form (`#pilot`).
+- Submitting the form stays on the page (no email-app jump, which opened an unexpected app on phones). Because the site is static and online form delivery is not connected yet, the form prepares the request and asks the visitor to copy it and email it to the contact address.
 - After changing the template, rebuild and validate:
 
 ```bash
@@ -35,7 +36,7 @@ python3 scripts/embed.py
 node scripts/validate.mjs
 ```
 
-A mailto form depends on the visitor having an email app set up. Before launch, decide whether to keep it or replace it with a form service.
+To deliver submissions automatically, connect a form service that emails the contact address, and confirm it is activated before switching the form over. Do not use mailto links on buttons.
 
 ## Methodology
 
