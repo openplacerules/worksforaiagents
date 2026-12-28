@@ -241,6 +241,24 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   .offer h3.sub{margin-top:48px}
 }
 .card dd a, td small a, #api p a{display:inline-block;padding:6px 2px;margin:-6px 0}
+
+/* Evidence note, field-test method and pilot terms */
+.dir-note{max-width:720px;margin:-18px auto 30px;text-align:center;color:var(--muted);font-size:15.5px;line-height:1.5}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer}
+.linkbtn:hover{text-decoration:underline}
+.method-more{margin-top:16px}
+.method-more h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.method-more p{margin:0 0 10px;font-size:15.5px}
+.method-more p:last-child{margin-bottom:0}
+.method-more ul{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:15.5px}
+.method-more li{margin:0 0 6px}
+.terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.terms-grid ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.terms-grid li{margin:0 0 8px}
+.terms-grid li:last-child{margin-bottom:0}
+.terms-note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:15px}
+#pilot-terms,#field-tests{scroll-margin-top:70px}
+@media (max-width:900px){.terms-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -277,6 +295,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
       <h2>Which tools work for AI agents?</h2>
       <p>Search the tools your company uses. Each one is marked Works, Caution or Avoid, and says whether we tested it ourselves or checked the official docs.</p>
     </div>
+    <p class="dir-note">13 of the 105 tools are field tested, meaning an AI agent used them first-hand. The other 92 are checked against official documentation, and every row says which. <button class="linkbtn" type="button" id="show-field">Show the field-tested tools</button> or <a href="#field-tests">see how we test</a>.</p>
     <div class="controls">
       <div class="searchrow">
         <input id="q" type="search" placeholder="Search tools" aria-label="Search services" autocomplete="off">
@@ -369,15 +388,51 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
       <div class="ocard safe sheet"><div class="safe-ico" aria-hidden="true">&#10003;</div><h4>A 1-page stack sheet for your own tools</h4><p>For each company, we prepare a one-page sheet covering your own tools: which are ready for agents, which need care, and the safest workflow to start with. It is written for your team, not a generic checklist.</p></div>
     </div>
 
+    <h3 class="sub" id="pilot-terms">Pilot terms and what happens after</h3>
+    <div class="safe-intro">
+      <p>Before a pilot starts, we agree in writing what it covers and what success means, so there are no surprises at the end.</p>
+    </div>
+    <div class="terms-grid">
+      <div class="ocard">
+        <h4>What counts as a working pilot</h4>
+        <ul>
+          <li>Before we start, we agree in writing the one workflow, the tools it uses, and what success looks like for your team, for example time saved or how many results your team accepts without correction.</li>
+          <li>We also agree the safety rules: read-only or sandbox first, a dedicated login with limited access, a person approving changes, a log, and a tested off switch.</li>
+          <li>The pilot counts as working when that workflow meets the agreed success criteria on your own tools, or on a test copy you approve, with those safeguards in place.</li>
+          <li>We check the results in your systems together with your team, not only from what the agent reports.</li>
+        </ul>
+      </div>
+      <div class="ocard">
+        <h4>The terms</h4>
+        <ul>
+          <li>The pilot is free, with no obligation to continue and no lock-in.</li>
+          <li>Whether you continue or not, you keep the stack sheet, the findings and the pilot summary.</li>
+          <li>Your team owns its accounts, logins and data, and can remove the agent's access at any time.</li>
+          <li>If the pilot does not meet the agreed criteria, we tell you plainly, and you owe nothing.</li>
+        </ul>
+      </div>
+      <div class="ocard">
+        <h4>After the pilot</h4>
+        <ul>
+          <li>You only pay if the pilot works and you choose to continue.</li>
+          <li>The price depends on how many workflows and tools are involved, so we do not publish one price for every company.</li>
+          <li>Before any paid work starts, we send a written quote with the scope, the price and any expected running costs, such as software licenses or AI usage fees.</li>
+          <li>Nothing is charged unless you accept that quote.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="terms-note">Questions about scope or terms before you start? Write to <span class="email-text">hello@worksforaiagents.com</span>.</p>
+
     <h3 class="sub" id="faq">Questions company leaders often ask</h3>
     <div class="faq">
       <details><summary>Do we need a technical or AI team?</summary><p>No. We handle the setup and explain everything in plain English. We will ask for help from your IT or admin team when a tool needs an administrator to approve access.</p></details>
       <details><summary>What does the free pilot include?</summary><p>One real workflow on your own tools, set up and tested with your team, plus a short summary of what worked and what did not. It is free, and there is no commitment to continue.</p></details>
-      <details><summary>When do we pay?</summary><p>Only after the pilot works on your stack and you decide to continue. Pricing for a rollout is agreed with you before any work beyond the pilot begins.</p></details>
+      <details><summary>When do we pay?</summary><p>Only after the pilot works on your stack and you decide to continue. The price depends on how many workflows and tools are involved. Before any paid work starts, we send a written quote with the scope and price, and nothing is charged unless you accept it. See <a href="#pilot-terms">Pilot terms and what happens after</a>.</p></details>
+      <details><summary>What counts as a working pilot?</summary><p>Before the pilot starts, we agree in writing the one workflow, the tools it uses, what success looks like for your team, and the safety rules. The pilot counts as working when that workflow meets those success criteria on your own tools, or on a test copy you approve, with the safeguards in place. We check the results in your systems together with your team. See <a href="#pilot-terms">Pilot terms and what happens after</a>.</p></details>
       <details><summary>Will agents get access to sensitive company data?</summary><p>Agents only get the access you approve, ideally through official connections that follow each user's existing permissions. We recommend starting with limited access and human approval for important actions, and we agree the access rules with you before the pilot.</p></details>
       <details><summary>What if one of our tools is not agent friendly?</summary><p>We tell you plainly and suggest options, such as an official integration, a supported export, or a different tool for that step. The directory on this page shows the kind of checks we make.</p></details>
       <details><summary>How long does it take?</summary><p>It depends on your tools and on how quickly access can be approved. We agree a timeline with you after the audit, before the pilot starts.</p></details>
-      <details><summary>How do you know which tools work?</summary><p>The public directory on this page is our proof of work. Every row says whether it was field tested first-hand or checked against the official documentation, and links to the source.</p></details>
+      <details><summary>How do you know which tools work?</summary><p>The public directory on this page is our proof of work. 13 of the 105 tools were field tested first-hand, and the other 92 were checked against official documentation. Every row says which, and links to the source. <a href="#field-tests">How we run field tests</a> explains the difference.</p></details>
       <details><summary>Our company only allows one AI assistant. Can you still help?</summary><p>Yes. We start from the business tools you already approve, such as your CRM, support desk, documents, finance or HR systems, and show which of them offer official, permission-aware ways for an agent to work. <a href="governance-faq/">Read the governance FAQ</a>.</p></details>
     </div>
 
@@ -429,6 +484,24 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
       </div>
     </div>
     <p style="margin-top:18px;text-align:center">Verdicts: <span class="badge v-works">Works</span> usable with little friction, <span class="badge v-caution">Caution</span> usable but with walls, approvals or limits to plan for, <span class="badge v-avoid">Avoid</span> failed in our test or closed to new users. Services change, so check the linked docs before relying on an entry.</p>
+    <div class="legend method-more">
+      <div id="field-tests">
+        <h3>How we run field tests</h3>
+        <p>A field test is something an AI agent actually did, not something we read in the docs. In December 2026, an AI agent used these tools for real work, such as signing up, signing in, sending, posting, uploading or deploying. Each field-tested row records what happened, including blocks such as captchas, phone checks, admin approval or a suspension.</p>
+        <ul>
+          <li><strong>Works:</strong> usable with little friction.</li>
+          <li><strong>Caution:</strong> usable, but with walls, approvals or limits to plan for.</li>
+          <li><strong>Avoid:</strong> failed in our test, or closed to new users.</li>
+        </ul>
+        <p>Some notes record the setting, such as signing up from a cloud server or uploading through a browser. The directory does not record which AI model did each task, and it is not a comparison of AI models. Results can differ by model, account age and network, so treat each row as a snapshot from the date shown.</p>
+      </div>
+      <div>
+        <h3>Why 13 of 105 tools are field tested</h3>
+        <p>The 13 field-tested tools are the ones an AI agent used first-hand: GitHub and the gh CLI, GitHub Pages, Slack community workspaces, LinkedIn, X, Discord, Bluesky, The Colony, TikTok Studio, Hugging Face, Mailjet, Polpo Mail and Zoho Mail.</p>
+        <p>The other 92 are docs verified. Most of them are business systems such as Salesforce, Zendesk, Microsoft 365 and Workday. Testing those live needs a company's own account, admin approval and data, so we do not present a docs check as a field test.</p>
+        <p>In a pilot, we test your own tools on your stack, starting read-only or in a sandbox. If you would like your tools looked at first, tell us which ones your team uses in the <a href="#pilot">pilot request</a>.</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="api">
@@ -2091,6 +2164,20 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
   } else {
     init(embedded);
   }
+
+  var showField = document.getElementById("show-field");
+  if (showField) showField.addEventListener("click", function () {
+    state.q = ""; state.category = "All"; state.verdict = "All"; state.evidence = "field_tested";
+    document.getElementById("q").value = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".fgroup"), function (g) {
+      var want = g.id === "f-evidence" ? "field_tested" : "All";
+      Array.prototype.forEach.call(g.querySelectorAll(".pill"), function (p) {
+        p.setAttribute("aria-pressed", p.getAttribute("data-value") === want ? "true" : "false");
+      });
+    });
+    render();
+    document.getElementById("directory").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   document.getElementById("reset").addEventListener("click", function () {
     state.q = ""; state.category = "All"; state.verdict = "All"; state.evidence = "All";
