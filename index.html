@@ -259,6 +259,28 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
 .terms-note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:15px}
 #pilot-terms,#field-tests{scroll-margin-top:70px}
 @media (max-width:900px){.terms-grid{grid-template-columns:1fr}}
+
+/* Pilot form delivery states */
+#pilot-fields{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0}
+#pilot-fields[hidden],#pilot-success[hidden]{display:none}
+#pilot-status:empty,#pilot-copy-status:empty{display:none}
+#pilot-status.is-error{color:var(--avoid);text-align:left}
+#pilot-fields [aria-invalid="true"]{border-color:var(--avoid)}
+#pilot-submit:disabled{opacity:.65;cursor:wait}
+.pilot-form .btn:focus-visible,.pilot-form .copybtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pilot-success{align-self:center;text-align:center;padding:32px 12px;border:1px solid var(--border);background:var(--surface2);border-radius:20px;display:grid;justify-items:center;gap:12px}
+.pilot-success-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--works-bg);color:var(--works)}
+.pilot-success-title{margin:0;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+#pilot-success:focus,#pilot-ready:focus{outline:none}
+#pilot-success:focus-visible,#pilot-ready:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#pilot .pilot-ready .email-text{white-space:normal;overflow-wrap:anywhere}
+#pilot-success,#pilot-ready,#pilot-fields{scroll-margin-top:100px}
+#pilot-fields input,#pilot-fields textarea,#pilot-fields button{scroll-margin-top:100px;scroll-margin-bottom:24px}
+@media (max-width:760px){
+  #pilot-fields{grid-template-columns:minmax(0,1fr)}
+  .pilot-form input,.pilot-form textarea,.pilot-form button{scroll-margin-top:160px}
+  #pilot-success,#pilot-ready,#pilot-fields{scroll-margin-top:160px}
+}
 </style>
 </head>
 <body>
@@ -454,24 +476,34 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
         <p class="mailto-alt">Prefer email? Write to <span class="email-text">hello@worksforaiagents.com</span><br><button class="copybtn" type="button" data-copy="hello@worksforaiagents.com">Copy email address</button></p>
         <div class="placeholder-note" id="contact-placeholder" hidden><strong>Before launch:</strong> no contact address is set yet. Add the chosen contact email in the <code>wfa-contact-email</code> setting at the top of the page. Until then, this form does not send anything.</div>
       </div>
-      <form class="pilot-form" id="pilot-form" novalidate>
-        <div><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" required></div>
-        <div><label for="pf-company">Company</label><input id="pf-company" name="company" autocomplete="organization" required></div>
-        <div class="full"><label for="pf-email">Work email</label><input id="pf-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="full"><label for="pf-tools">Main tools your team uses</label><input id="pf-tools" name="tools" placeholder="Salesforce, Zendesk, Microsoft 365"></div>
-        <div class="full"><label for="pf-task">One workflow you would like an agent to handle</label><textarea id="pf-task" name="task"></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="pf-website">Leave this empty</label><input id="pf-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="full"><button class="btn btn-primary" type="submit">Request free audit and pilot</button></div>
-        <p class="form-status full" id="pilot-status" role="status" aria-live="polite"></p>
-        <div class="pilot-ready full" id="pilot-ready" hidden>
-          <p class="pilot-ready-title">One last step: send us your request</p>
-          <p>Your request is ready below, but it has not been sent yet. Copy it and email it to <span class="email-text">hello@worksforaiagents.com</span>, and we will reply with next steps.</p>
-          <textarea id="pilot-ready-text" readonly aria-label="Your pilot request, ready to copy"></textarea>
-          <div class="pilot-ready-actions">
-            <button class="btn btn-primary" type="button" id="pilot-copy-request">Copy request</button>
-            <button class="copybtn" type="button" id="pilot-copy-address" data-copy="hello@worksforaiagents.com">Copy email address</button>
+      <form class="pilot-form" id="pilot-form" action="https://api.web3forms.com/submit" method="post" novalidate>
+        <input type="hidden" name="access_key" value="0feaaaa6-e62d-4d04-b69c-996087dc1b66">
+        <input type="hidden" name="subject" value="New Works for Agents pilot request">
+        <input type="hidden" name="from_name" value="Works for Agents website">
+        <div id="pilot-fields">
+          <div><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" required></div>
+          <div><label for="pf-company">Company</label><input id="pf-company" name="company" autocomplete="organization" required></div>
+          <div class="full"><label for="pf-email">Work email</label><input id="pf-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="full"><label for="pf-tools">Main tools your team uses</label><input id="pf-tools" name="tools" placeholder="Salesforce, Zendesk, Microsoft 365"></div>
+          <div class="full"><label for="pf-task">One workflow you would like an agent to handle</label><textarea id="pf-task" name="task"></textarea></div>
+          <input type="checkbox" id="pf-botcheck" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off" style="display:none">
+          <div class="full"><button class="btn btn-primary" type="submit" id="pilot-submit">Request free audit and pilot</button></div>
+          <p class="form-status full" id="pilot-status" role="status" aria-live="polite"></p>
+          <div class="pilot-ready full" id="pilot-ready" hidden tabindex="-1" role="alert">
+            <p class="pilot-ready-title">We could not confirm your request was sent</p>
+            <p>Your details are still here. You can try sending again, or copy your request and email it to <span class="email-text">hello@worksforaiagents.com</span>.</p>
+            <textarea id="pilot-ready-text" readonly aria-label="Your pilot request, ready to copy"></textarea>
+            <div class="pilot-ready-actions">
+              <button class="btn btn-outline" type="button" id="pilot-copy-request">Copy request</button>
+              <button class="copybtn" type="button" id="pilot-copy-address" data-copy="hello@worksforaiagents.com">Copy email address</button>
+            </div>
+            <p class="form-status" id="pilot-copy-status" role="status" aria-live="polite"></p>
           </div>
-          <p class="form-status" id="pilot-copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="pilot-success full" id="pilot-success" hidden tabindex="-1" role="status" aria-labelledby="pilot-success-title">
+          <div class="pilot-success-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="pilot-success-title" id="pilot-success-title">Thanks, we got your request and will reply by email.</p>
+          <button class="copybtn" type="button" id="pilot-again">Send another request</button>
         </div>
       </form>
     </div>
@@ -2194,9 +2226,8 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
     render();
   });
 
-  // Pilot intake. Submitting keeps the visitor on this page (no mailto jump, which
-  // opens an unexpected app on many phones). Online delivery is not connected yet,
-  // so the form prepares the request and asks the visitor to email it to the contact address.
+  // Pilot intake. Sends the request to Web3Forms without leaving the page.
+  // If delivery cannot be confirmed, the visitor can retry or copy and email the request.
   (function () {
     var form = document.getElementById("pilot-form");
     if (!form) return;
@@ -2234,29 +2265,160 @@ print([s["name"] for s in data["services"] if s["category"] == "Email"])</code><
       }
     }
 
+    var fields = document.getElementById("pilot-fields");
+    var submit = document.getElementById("pilot-submit");
+    var success = document.getElementById("pilot-success");
+    var again = document.getElementById("pilot-again");
+    var inputs = ["pf-name", "pf-company", "pf-email", "pf-tools", "pf-task"].map(function (id) { return document.getElementById(id); });
+    var required = inputs.slice(0, 3);
+    var sending = false;
+    var originalLabel = submit.textContent;
+
+    function value(id) { return document.getElementById(id).value.trim(); }
+
+    function reveal(el) {
+      el.focus({ preventScroll: true });
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    }
+
+    function requestText() {
+      return "To: " + contact + "\nSubject: New Works for Agents pilot request\n" +
+        "\nName: " + value("pf-name") + "\nCompany: " + value("pf-company") + "\nWork email: " + value("pf-email") +
+        "\nMain tools: " + value("pf-tools") + "\nWorkflow: " + value("pf-task") + "\n";
+    }
+
+    function setStatus(text, error) {
+      status.textContent = text;
+      status.classList.toggle("is-error", !!error);
+    }
+
+    function setSending(on) {
+      sending = on;
+      submit.disabled = on;
+      submit.textContent = on ? "Sending..." : originalLabel;
+      form.setAttribute("aria-busy", on ? "true" : "false");
+      inputs.forEach(function (el) { el.readOnly = on; });
+    }
+
+    function fieldError(el) {
+      var v = el.value.trim();
+      if (el.id === "pf-email") {
+        if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || el.validity.typeMismatch)
+          return "Please add a valid work email.";
+      } else if (!v) {
+        return el.id === "pf-name" ? "Please add your name." : "Please add your company.";
+      }
+      return "";
+    }
+
+    function showFallback() {
+      readyText.value = requestText();
+      ready.hidden = false;
+      setStatus("", false);
+      copyStatus.textContent = "";
+      reveal(ready);
+    }
+
+    inputs.forEach(function (el) {
+      el.addEventListener("input", function () {
+        if (required.indexOf(el) !== -1 && !fieldError(el)) {
+          el.removeAttribute("aria-invalid");
+          el.removeAttribute("aria-describedby");
+        }
+        if (status.classList.contains("is-error") && required.every(function (r) { return !fieldError(r); })) {
+          setStatus("", false);
+        }
+        if (!ready.hidden) {
+          readyText.value = requestText();
+          copyStatus.textContent = "";
+        }
+      });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (document.getElementById("pf-website").value) return;
-      var name = document.getElementById("pf-name").value.trim();
-      var company = document.getElementById("pf-company").value.trim();
-      var email = document.getElementById("pf-email").value.trim();
-      if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = "Please add your name, company and a valid work email.";
+      if (sending || fields.hidden) return;
+      var bot = document.getElementById("pf-botcheck");
+      var errors = [];
+      var first = null;
+      required.forEach(function (el) {
+        var err = fieldError(el);
+        if (err) {
+          errors.push(err);
+          el.setAttribute("aria-invalid", "true");
+          el.setAttribute("aria-describedby", "pilot-status");
+          if (!first) first = el;
+        } else {
+          el.removeAttribute("aria-invalid");
+          el.removeAttribute("aria-describedby");
+        }
+      });
+      if (errors.length) {
+        setStatus(errors.length > 1 ? "Please check the highlighted fields. Your name, company and a valid work email are required." : errors[0], true);
+        first.focus();
         return;
       }
-      if (!configured) {
-        status.textContent = "Thanks. This preview form is not connected yet, so nothing was sent.";
-        return;
-      }
-      var tools = document.getElementById("pf-tools").value.trim();
-      var task = document.getElementById("pf-task").value.trim();
-      readyText.value = "To: " + contact + "\nSubject: Free stack audit and pilot request from " + company +
-        "\n\nName: " + name + "\nCompany: " + company + "\nWork email: " + email +
-        "\nMain tools: " + tools + "\nWorkflow: " + task + "\n";
-      ready.hidden = false;
-      status.textContent = "";
+      if (bot.checked) return;
+      ready.hidden = true;
       copyStatus.textContent = "";
-      ready.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!configured) { showFallback(); return; }
+
+      var payload = {
+        access_key: form.elements.namedItem("access_key").value,
+        subject: form.elements.namedItem("subject").value,
+        from_name: form.elements.namedItem("from_name").value,
+        name: value("pf-name"),
+        company: value("pf-company"),
+        email: value("pf-email"),
+        tools: value("pf-tools"),
+        task: value("pf-task"),
+        botcheck: bot.checked
+      };
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+      setSending(true);
+      setStatus("Sending your request...", false);
+
+      var request;
+      try {
+        var options = {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        };
+        if (controller) options.signal = controller.signal;
+        request = fetch("https://api.web3forms.com/submit", options);
+      } catch (err) {
+        request = Promise.reject(err);
+      }
+      request.then(function (response) {
+        return response.json().then(function (result) {
+          if (!response.ok || !result || result.success !== true) throw new Error("Submission failed");
+        });
+      }).then(function () {
+        setSending(false);
+        form.reset();
+        setStatus("", false);
+        ready.hidden = true;
+        readyText.value = "";
+        fields.hidden = true;
+        success.hidden = false;
+        reveal(success);
+      }).catch(function () {
+        setSending(false);
+        showFallback();
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+      });
+    });
+
+    again.addEventListener("click", function () {
+      success.hidden = true;
+      fields.hidden = false;
+      ready.hidden = true;
+      setStatus("", false);
+      document.getElementById("pf-name").focus();
     });
 
     document.getElementById("pilot-copy-request").addEventListener("click", function () {
