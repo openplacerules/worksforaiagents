@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   .wrap{padding:0 18px}
   .hero{padding:64px 0 44px}
   .grid2,.legend,.pilot-form{grid-template-columns:1fr}
-  .topbar{flex-wrap:wrap;padding:8px 0}
+  .topbar{flex-wrap:wrap;padding:8px 18px}
   .topnav{flex-wrap:wrap;gap:2px}
   .topnav .hide-sm{display:none}
   .controls{position:static;border-radius:16px;padding:12px}
@@ -315,12 +315,12 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   <section class="ghero">
     <span class="eyebrow">Stack teardown</span>
     <h1>Microsoft 365 + Salesforce + Zendesk</h1>
-    <p>Mid-market teams</p>
+    <p>IT and support departments</p>
   </section>
 
   <div class="tintro">
-    <p>Microsoft 365, Salesforce and Zendesk is a common mid-market setup: email and files in one place, customers in the CRM, tickets in the support desk.</p>
-    <p>Here is what the official docs say about letting an AI agent work across them.</p>
+    <p>In a large company, IT and customer support departments often work across Microsoft 365, Salesforce and Zendesk: email and files in one place, customers in the CRM, tickets in the support desk.</p>
+    <p>For a department head, the useful question is which of these systems an AI agent can reach safely, and who has to approve it. Here is what the official docs say.</p>
   </div>
 
   <div class="tools">
@@ -342,16 +342,26 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   </div>
 
   <div class="tsec">
-    <h2>Where teams lose time</h2>
+    <h2>Where departments lose time</h2>
     <ul>
       <li>Copying ticket details from Zendesk into Salesforce by hand.</li>
       <li>Chasing admin approvals after an integration is already built.</li>
       <li>Hitting plan limits that nobody checked first.</li>
     </ul>
 
-    <h2>A safe way to start</h2>
-    <div class="safebox"><p>Start read-only on one workflow, for example a weekly summary of open Zendesk tickets matched to Salesforce accounts, drafted for a person to review. Use official connections, give the agent only the access that workflow needs, keep a person approving anything sent or changed, and check the plan and admin steps before connecting anything.</p></div>
-    <p style="margin-top:18px">That is how a team saves hours without staff reaching for tools IT cannot see.</p>
+    <h2>What to agree with IT and system admins</h2>
+    <ul>
+      <li>Admin consent in Microsoft Entra, billing settings in Salesforce and the Zendesk authentication method are decisions for IT and the system admins. Bring them in before the pilot.</li>
+      <li>Give the agent its own login, limited to one workflow, rather than a shared admin account.</li>
+      <li>Keep a named person approving anything sent to customers or changed in the CRM.</li>
+    </ul>
+
+    <h2>A safe way to start in one department</h2>
+    <div class="safebox"><p>Start read-only on one workflow, for example a weekly summary of open Zendesk tickets matched to Salesforce accounts, drafted for a support lead to review. Use official connections, give the agent only the access that workflow needs, keep a person approving anything sent or changed, and check the plan and admin steps before connecting anything.</p></div>
+    <p style="margin-top:18px">If this workflow reduces manual work for one department, the same map of approvals and limits makes it easier to discuss other departments with IT.</p>
+
+    <h2>From one department to the whole company</h2>
+    <p style="margin-bottom:32px">We choose the department's most painful, high-volume workflow and measure a baseline before the agent starts. We aim for a visible win in the first week after access is approved and finish with a results report you can forward to IT, security and finance. If the pilot meets the agreed goals, it can roll out across that department and then to other departments, on the AI tools your company has already approved. <a href="../../#pilot-process">See how a department pilot runs</a>.</p>
 
     <h2>Sources</h2>
     <p class="sources"><a href="https://learn.microsoft.com/en-us/graph/throttling-limits" rel="noopener">Microsoft Graph throttling docs</a>, <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide" rel="noopener">Salesforce Hosted MCP Servers guide</a>, <a href="https://developer.zendesk.com/api-reference/introduction/security-and-auth/" rel="noopener">Zendesk security and auth docs</a>, as linked in the <a href="../../#directory">directory</a> at worksforaiagents.com.</p>

@@ -88,12 +88,18 @@ const banned = [
   [/password:/i, "password mention"],
   [/\b(crypto|cryptocurrency|web3|blockchain|nft)\b/i, "crypto/web3 language"],
 ];
+const contactNameFiles = new Set(["index.html", "index.template.html", "governance-faq/index.html"]);
 for (const f of files.filter(f => !f.endsWith("scripts/validate.mjs"))) {
   const t = fs.readFileSync(f, "utf8");
-  for (const [re, label] of banned) if (re.test(t)) errors.push(path.relative(base, f) + ": contains " + label);
+  const rel = path.relative(base, f).split(path.sep).join("/");
+  for (const [re, label] of banned) {
+    // Only the approved accountable-contact name is allowed, and only on these pages.
+    const checked = label === "personal name" && contactNameFiles.has(rel) ? t.replaceAll("Ravin S. Kukreja", "") : t;
+    if (re.test(checked)) errors.push(path.relative(base, f) + ": contains " + label);
+  }
 }
 
 console.log("entries:", a ? a.services.length : "n/a", "| field_tested:", ft, "| docs_verified:", dv);
 console.log("files checked:", files.map(f => path.relative(base, f)).join(", "));
 if (errors.length) { console.log("FAILED (" + errors.length + ")"); errors.forEach(e => console.log(" - " + e)); process.exit(1); }
-console.log("PASS: valid JSON, required fields, counts, identical copies, embedded data matches, no JS syntax errors, no em dashes, no personal/crypto terms.");
+console.log("PASS: valid JSON, required fields, counts, identical copies, embedded data matches, no JS syntax errors, no em dashes, no personal names other than the approved accountable contact, no crypto terms.");

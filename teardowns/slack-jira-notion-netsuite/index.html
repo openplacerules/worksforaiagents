@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   .wrap{padding:0 18px}
   .hero{padding:64px 0 44px}
   .grid2,.legend,.pilot-form{grid-template-columns:1fr}
-  .topbar{flex-wrap:wrap;padding:8px 0}
+  .topbar{flex-wrap:wrap;padding:8px 18px}
   .topnav{flex-wrap:wrap;gap:2px}
   .topnav .hide-sm{display:none}
   .controls{position:static;border-radius:16px;padding:12px}
@@ -315,11 +315,11 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   <section class="ghero">
     <span class="eyebrow">Stack teardown</span>
     <h1>Slack + Jira + Notion + NetSuite</h1>
-    <p>Growing B2B companies</p>
+    <p>Operations and IT</p>
   </section>
 
   <div class="tintro">
-    <p>Slack, Jira, Notion and NetSuite is a common setup for a growing B2B company: conversations, engineering and ops tickets, internal docs, and finance.</p>
+    <p>Operations and IT departments at large companies may spread their work across Slack, Jira, Notion and NetSuite: conversations, engineering and ops tickets, internal docs, and finance.</p>
     <p>Here is what our directory records for each.</p>
   </div>
 
@@ -347,16 +347,27 @@ footer{border-top:1px solid var(--border);margin-top:96px;padding:28px 0 44px;co
   </div>
 
   <div class="tsec">
-    <h2>Where teams lose time</h2>
+    <h2>Where departments lose time</h2>
     <ul>
       <li>Copying Jira ticket status into Notion pages or finance notes by hand.</li>
       <li>Testing a NetSuite integration in sandbox and finding the authorization did not carry over.</li>
       <li>Agents slowing down when they hit request limits.</li>
     </ul>
 
-    <h2>A safe way to start</h2>
-    <div class="safebox"><p>Start read-only on one workflow, for example a weekly digest of open Jira issues and related Notion pages, drafted for a person to review. Keep NetSuite out of the first pilot or limit it to read-only reports, and re-authorize deliberately when moving between sandbox and production.</p></div>
-    <p style="margin-top:18px">That keeps ops and IT in control while routine status chasing takes less of everyone&#x27;s week.</p>
+    <h2>What to agree with IT and system admins</h2>
+    <ul>
+      <li>Permissions carry over in Jira and Confluence through the official Atlassian MCP server, which helps IT keep access predictable.</li>
+      <li>NetSuite needs admin setup, and authorization does not carry over to sandbox, so plan that step with the NetSuite admin.</li>
+      <li>Request limits differ by tool and plan, so an agent that runs across several systems should be paced.</li>
+      <li>Confirm your company's Slack settings with your Slack admin, since our Slack field test covered community workspaces.</li>
+    </ul>
+
+    <h2>A safe way to start in one department</h2>
+    <div class="safebox"><p>Start read-only on one workflow, for example a weekly digest of open Jira issues and related Notion pages, drafted for an operations lead to review. Keep NetSuite out of the first pilot or limit it to read-only reports, and re-authorize deliberately when moving between sandbox and production.</p></div>
+    <p style="margin-top:18px">Agree the success measure upfront, and use the written results to decide with IT whether another department should follow.</p>
+
+    <h2>From one department to the whole company</h2>
+    <p style="margin-bottom:32px">We choose the department's most painful, high-volume workflow and measure a baseline before the agent starts. We aim for a visible win in the first week after access is approved and finish with a results report you can forward to IT, security and finance. If the pilot meets the agreed goals, it can roll out across that department and then to other departments, on the AI tools your company has already approved. <a href="../../#pilot-process">See how a department pilot runs</a>.</p>
 
     <h2>Sources</h2>
     <p class="sources"><a href="https://developer.atlassian.com/cloud/jira/platform/rate-limiting/" rel="noopener">Jira Cloud rate limiting docs</a>, <a href="https://developers.notion.com/reference/request-limits" rel="noopener">Notion request limits docs</a>, <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_1540391670.html" rel="noopener">NetSuite REST web services docs</a>, <a href="https://api.slack.com" rel="noopener">Slack API docs, with our Slack field test</a>, as linked in the <a href="../../#directory">directory</a> at worksforaiagents.com.</p>

@@ -1,6 +1,6 @@
 # Works for Agents
 
-An honest directory of **which tools actually work for AI agents**. It scores email, community, hosting, payment, data and business services on the things that break agents: sign-up friction, API or MCP support, ban risk, and free tier. Version 2 adds a done-for-you service section for larger companies that are not built around AI, with a free pilot before any payment.
+An honest directory of **which tools actually work for AI agents**. It scores email, community, hosting, payment, data and business services on the things that break agents: sign-up friction, API or MCP support, ban risk, and free tier. Version 2 adds a done-for-you service section for heads of IT, operations and customer support at companies with 1,000 or more employees. It starts with one department and a free pilot before any payment, and can expand company-wide.
 
 - Website: `index.html` (static, no build step, no external dependencies; built from `index.template.html`)
 - JSON API: [`api/v1/services.json`](api/v1/services.json) (same content as [`data/services.json`](data/services.json))
@@ -17,7 +17,7 @@ New in v2: Salesforce, HubSpot, Shopify, Zendesk, Intercom, Jira, Confluence, As
 
 ## Done-for-you section and the pilot request form
 
-The page has a `#done-for-you` section (linked from the top menu) with what the service does, the free pilot promise, the three steps (Audit, Free pilot, Rollout), what the company receives, an FAQ, and a "Request a free stack audit and pilot" form.
+The page has a `#done-for-you` section (linked from the top menu) with what the service does, the free pilot promise, the three steps (Pilot in one department, Roll out to that department, Expand company-wide), what the company receives, an FAQ, and a "Request a free stack audit and pilot" form.
 
 The form reads the contact address from this line near the top of `index.template.html`:
 
